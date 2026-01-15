@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNEAKS | Elite 2026</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="no-scroll">
+<div id="order-complete-bar">✔ ORDER CONFIRMED</div>
+<div id="added-toast">BAG UPDATED</div>
+<div id="size-popup-bar">
+<div>
+<p id="target-item-name" style="font-family:'Bebas Neue';font-size:1.8rem;color:var(--red)"></p>
+<p style="font-size:0.7rem;letter-spacing:3px;font-weight:900;">SELECT SIZE</p>
+</div>
+<div class="size-options">
+<div class="size-chip" onclick="selectSize(this)">8</div>
+<div class="size-chip" onclick="selectSize(this)">9</div>
+<div class="size-chip" onclick="selectSize(this)">10</div>
+<div class="size-chip" onclick="selectSize(this)">11</div>
+<div class="size-chip" onclick="selectSize(this)">12</div>
+</div>
+<div style="display:flex;gap:10px;">
+<button class="add-btn" id="confirm-btn" onclick="confirmPurchase()" disabled style="padding:12px 30px;">ADD</button>
+<button class="add-btn" style="background:#333;padding:12px 20px;" onclick="closeSizeBar()"><i class="fas fa-times"></i></button>
+</div>
+</div>
+<nav id="main-nav">
+<div class="logo" onclick="showPage('home')">SNEAKS</div>
+<ul class="nav-links">
+<li><a onclick="showPage('home')">HOME</a></li>
+<li><a onclick="showPage('mens')">MEN</a></li>
+<li><a onclick="showPage('womens')">WOMEN</a></li>
+</ul>
+<div class="cart-pill" onclick="toggleCart()">BAG (<span class="cart-qty">0</span>)</div>
+</nav>
+<div id="page-home" class="page active">
+<div class="slider-container">
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1920');">
+<div class="slide-content">
+<h1>MENS<br><span style="color:var(--red)">ELITE</span></h1>
+<div class="tagline">POWER & PERFORMANCE</div>
+<button class="add-btn" onclick="showPage('mens')">VIEW COLLECTION</button>
+</div>
+</div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1920');">
+<div class="slide-content">
+<h1>WOMENS<br><span style="color:var(--red)">SERIES</span></h1>
+<div class="tagline">GRACE & PRECISION</div>
+<button class="add-btn" onclick="showPage('womens')">SHOP NOW</button>
+</div>
+</div>
+</div>
+</div>
+<div id="page-mens" class="page">
+<div class="shop-header">MEN'S</div>
+<main class="grid" id="mensGrid"></main>
+</div>
+<div id="page-womens" class="page">
+<div class="shop-header">WOMEN'S</div>
+<main class="grid" id="womensGrid"></main>
+</div>
+<div id="cart-sidebar">
+<span onclick="toggleCart()" style="float:right;cursor:pointer;font-size:2rem;color:var(--red)">&times;</span>
+<h2 style="font-family:'Bebas Neue';font-size:3.5rem;color:white;">YOUR BAG</h2>
+<div id="cart-items-list"></div>
+<div style="margin:20px 0;padding:30px;background:#000;border:1px solid var(--red);">
+<div id="discount-msg" style="color:#46d369;display:none;margin-bottom:10px;font-size:0.8rem;">SNEAKS10 APPLIED</div>
+<div style="font-family:'Bebas Neue';font-size:3rem;color:white;">Rs. <span id="cartTotal">0</span></div>
+</div>
+<div style="display:flex;gap:5px;">
+<input type="text" id="promo-input" placeholder="PROMO CODE" style="margin-top:0;flex:1;background:#000;border:1px solid #222;color:#fff;padding:10px;">
+<button class="add-btn" onclick="applyPromo()" style="padding:15px 20px;">APPLY</button>
+</div>
+<form class="checkout-form" onsubmit="handleFinalOrder(event)">
+<input type="text" placeholder="FULL NAME" required style="width:100%;padding:15px;margin-top:20px;background:#000;border:1px solid #222;color:#fff;">
+<input type="text" placeholder="SHIPPING ADDRESS" required style="width:100%;padding:15px;margin-top:20px;background:#000;border:1px solid #222;color:#fff;">
+<select id="pay" onchange="document.getElementById('crd').style.display=this.value==='card'?'block':'none'" style="width:100%;padding:15px;margin-top:20px;background:#000;border:1px solid #222;color:#fff;">
+<option value="cod">CASH ON DELIVERY</option>
+<option value="card">CREDIT CARD</option>
+</select>
+<div id="crd" style="display:none;">
+<input type="text" placeholder="CARD NUMBER" style="width:100%;padding:15px;margin-top:20px;background:#000;border:1px solid #222;color:#fff;">
+<input type="text" placeholder="MM/YY" style="width:100%;padding:15px;margin-top:20px;background:#000;border:1px solid #222;color:#fff;">
+</div>
+<button type="submit" class="add-btn" style="width:100%;margin-top:30px;">COMPLETE ORDER</button>
+</form>
+</div>
+<footer>
+<div class="social-icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-x-twitter"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+</div>
+<div style="font-family:'Bebas Neue';color:var(--red);font-size:3rem;margin-bottom:20px;">SNEAKS</div>
+<p style="color:#222;font-size:0.7rem;font-weight:900;">EST. 2026 INTERNATIONAL FOOTWEAR</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
